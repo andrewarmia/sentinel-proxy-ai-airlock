@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-800;
+  }
+  
+  body {
+    @apply bg-gray-950 text-gray-100 antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+  }
+  
+  /* Improved typography for messages */
+  .prose {
+    line-height: 1.75;
+  }
+  
+  .prose p {
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+  
+  .prose code {
+    font-size: 0.9em;
+  }
+}
+
+@layer components {
+  .cyber-card {
+    @apply bg-cyber-slate-900 border border-cyber-slate-800 rounded-lg p-6 shadow-lg;
+  }
+  
+  .cyber-button {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  }
+  
+  .cyber-button-primary {
+    @apply cyber-button bg-emerald-safe hover:bg-emerald-safe-dark text-white;
+  }
+  
+  .cyber-button-secondary {
+    @apply cyber-button bg-cyber-slate-800 hover:bg-cyber-slate-700 text-gray-100;
+  }
+  
+  .cyber-input {
+    @apply bg-cyber-slate-900 border border-cyber-slate-700 rounded-lg px-4 py-2 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-safe focus:border-transparent;
+  }
+  
+  .shimmer-text {
+    position: relative;
+    animation: shimmer-pulse 1.5s ease-in-out infinite;
+    color: rgba(16, 185, 129, 0.9);
+  }
+  
+  .shimmer-text::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(16, 185, 129, 0.4),
+      transparent
+    );
+    animation: shimmer-sweep 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes shimmer-pulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px rgba(16, 185, 129, 0.5),
+      0 0 20px rgba(16, 185, 129, 0.3),
+      0 0 30px rgba(16, 185, 129, 0.1);
+    color: rgba(16, 185, 129, 0.9);
+  }
+  50% {
+    text-shadow: 
+      0 0 15px rgba(16, 185, 129, 0.7),
+      0 0 25px rgba(16, 185, 129, 0.5),
+      0 0 35px rgba(16, 185, 129, 0.2);
+    color: rgba(16, 185, 129, 1);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937; /* gray-800 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563; /* gray-600 */
+  border-radius: 4px;
+  border: 1px solid #1f2937;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280; /* gray-500 */
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4b5563 #1f2937;
+}
+
+/* Typing Indicator Animation */
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+.animate-typing-dot-1 {
+  animation: typing-dot 1.4s ease-in-out infinite;
+  animation-delay: 0s;
+}
+
+.animate-typing-dot-2 {
+  animation: typing-dot 1.4s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+.animate-typing-dot-3 {
+  animation: typing-dot 1.4s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+/* Blinking cursor animation */
+@keyframes blink-cursor {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  animation: blink-cursor 1s infinite;
+  display: inline-block;
+  margin-left: 2px;
+}
+
